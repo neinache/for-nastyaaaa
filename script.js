@@ -607,6 +607,8 @@ viewport.addEventListener('touchend', e => {
 
 window.addEventListener('keydown', e => {
   if (!canScroll) return;
+  const tag = document.activeElement ? document.activeElement.tagName : '';
+  if (tag === 'TEXTAREA' || tag === 'INPUT') return;
   if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); moveToSlide(currentIndex + 1); }
   if (e.key === 'ArrowUp') { e.preventDefault(); moveToSlide(currentIndex - 1); }
 });
