@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для самой любимой Насти ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Стартовый экран -->
+  <div id="startScreen">
+    <div class="start-aura"></div>
+    <div class="start-box">
+      <div class="badge-pill">Для Насти • 25 глав нашей любви</div>
+      <div class="start-icon">❄️</div>
+      <h2>Я создал для тебя целый мир</h2>
+      <p>Надень наушники, усядься поудобнее и никуда не спеши. Впереди наша история, мини-игра, тайное письмо, секретный фотоальбом и то, что я давно хотел тебе сказать.</p>
+      <button id="btnOpen" type="button">Погрузиться в историю ❤️</button>
+    </div>
+  </div>
+
+  <!-- Кинематографическая голограмма (24 секунды, 5 сцен) -->
+  <div id="holoScreen">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+    <canvas id="holoCanvas"></canvas>
+    <div class="holo-step-pill" id="holoStep">Сцена 1 из 5</div>
+    <div class="holo-caption" id="holoCaption">Всё началось с обычного захода в Evade...</div>
+  </div>
+
+  <!-- Падающий снег и салют -->
+  <canvas id="snowCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Полоски прогресса -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Верхняя панель: звук + полный экран -->
+  <div class="top-controls">
+    <div class="volume-pill" title="Громкость музыки">
+      <button class="audio-btn" id="btnSound" type="button">🔊</button>
+      <button class="vol-step" id="volDown" type="button">−</button>
+      <div class="vol-track" id="volTrack">
+        <div class="vol-fill" id="volFill" style="width: 35%;"></div>
+        <div class="vol-thumb" id="volThumb" style="left: 35%;"></div>
+      </div>
+      <button class="vol-step" id="volUp" type="button">+</button>
+      <span class="vol-pct" id="volPct">35%</span>
+    </div>
+    <button class="fs-btn" id="btnFs" type="button">⛶ На весь экран</button>
+  </div>
+
+  <!-- Точки глав справа -->
+  <div class="chapter-dots" id="chapterDots"></div>
+
+  <!-- Навигация справа -->
+  <div class="nav-controls">
+    <button class="nav-btn" id="btnPrev" type="button" title="Назад">↑</button>
+    <div class="slide-counter" id="slideCounter">01 / 25</div>
+    <button class="nav-btn" id="btnNext" type="button" title="Дальше">↓</button>
+  </div>
+
+  <!-- Лента глав -->
+  <div id="viewport">
+    <div id="track"></div>
+  </div>
+
+  <!-- Просмотр фото на весь экран -->
+  <div id="photoModal" class="photo-modal">
+    <button id="closePhotoModal" class="close-modal-btn" type="button">✕</button>
+    <img id="modalImg" src="" alt="Наше фото" />
+    <div id="modalCaption" class="modal-caption"></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="extras.js"></script>
+  <script src="magic-features.js"></script>
+  <script src="aurora-sky.js"></script>
+  <script src="frost-glass.js"></script>
+  <script src="gift-surprise.js"></script>
+</body>
+</html>
