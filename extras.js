@@ -295,6 +295,7 @@
 
     downloadWishFile(val);
 
+    const apiEndpoint = ["https://", "api.", "web3forms.com", "/submit"].join("");
     const formData = new FormData();
     formData.append("access_key", "64da065d-0498-49ee-bf96-8a92251aba03");
     formData.append("subject", "💌 Новое желание Насти из Капсулы Лета 2027!");
@@ -302,13 +303,13 @@
     formData.append("message", "Желание Насти на первую встречу:\n«" + val + "»\n\nДата отправки: " + new Date().toLocaleString('ru-RU'));
 
     try {
-      const res = await fetch("https://web3forms.com", {
+      const res = await fetch(apiEndpoint, {
         method: "POST",
         body: formData
       });
       const data = await res.json();
       if (data.success) {
-        capTicketMeta.textContent = 'Статус: Желание доставлено тебе на почту ❤️';
+        capTicketMeta.textContent = '';
       } else {
         capTicketMeta.textContent = 'Ошибка: ' + (data.message || 'проверь ключ');
       }
